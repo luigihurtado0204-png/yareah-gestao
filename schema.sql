@@ -10,6 +10,8 @@ create table if not exists public.docs (
 create index if not exists docs_col_idx on public.docs (col);
 alter table public.docs enable row level security;
 alter table public.docs replica identity full;
+grant select, insert, update, delete on public.docs to authenticated;
+revoke all on public.docs from anon;
 
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
