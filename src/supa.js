@@ -1,10 +1,10 @@
 /* ===== YAREAH GESTÃO — adaptador Supabase (login no servidor + banco com tempo real) ===== */
 (() => {
-  const SB_URL = '__SB_URL__', SB_KEY = '__SB_KEY__', ADMIN = 'yareah2026@yareah.com.br';
+  const SB_URL = '__SB_URL__', SB_KEY = '__SB_KEY__', ADMIN = 'luigihurtado0204@gmail.com';
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
   let session = null, readyRes; const ready = new Promise(r => readyRes = r);
   const fire = () => window.dispatchEvent(new Event('yauth'));
-  const email = u => { u = String(u || '').trim().toLowerCase(); return u.includes('@') ? u : u + '@yareah.com.br'; };
+  const email = u => { u = String(u || '').trim().toLowerCase(); if (u === 'yareah2026') return ADMIN; return u.includes('@') ? u : u + '@yareah.com.br'; };
   async function registra() { try { const u = session.user; await sb.from('docs').upsert({ col: 'usuarios', id: u.id, data: { email: u.email, nome: u.email.split('@')[0], ultimo: Date.now() } }); } catch (e) { } }
   sb.auth.getSession().then(({ data }) => { session = data.session; if (session) { readyRes(); registra(); } fire(); });
   sb.auth.onAuthStateChange((ev, s) => { const had = !!session; session = s; if (s) readyRes(); if (had !== !!s) fire(); });

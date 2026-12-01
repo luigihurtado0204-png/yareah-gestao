@@ -15,7 +15,7 @@ revoke all on public.docs from anon;
 
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((auth.jwt() ->> 'email') = 'yareah2026@yareah.com.br', false)
+  select coalesce((auth.jwt() ->> 'email') = 'luigihurtado0204@gmail.com', false)
       or exists (select 1 from public.docs d where d.col = 'cfg' and d.id = 'perfis'
                  and d.data -> 'map' ->> (auth.uid()::text) in ('Administrador', 'Proprietário'));
 $$;
